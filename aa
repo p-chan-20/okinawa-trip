@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>沖縄旅行のしおり (2026.12.31 - 2027.1.3)</title>
+  <!-- Tailwind CSS の読み込み -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Noto Sans JP) の読み込み -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            okinawa: {
+              bg: '#eef6f9',      // 淡いブルーグレーの背景
+              primary: '#0284c7', // 爽やかな海のブルー
+              light: '#e0f2fe',   // ハイライト用の淡いブルー
+              dark: '#0c4a6e',    // テキスト用の濃いブルー
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* スクロールバーのカスタマイズ（任意） */
+    body {
+      background-color: #eef6f9;
+      background-image: radial-gradient(#bae6fd 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+    }
+    /* ナビゲーションの横スクロールバーを非表示（スマホ用） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 固定ヘッダー分のスクロール位置調整 */
+    section[id] {
+      scroll-margin-top: 76px;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- 上部固定ナビゲーションバー -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm">
+    <div class="max-w-[820px] mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+      <!-- タイトル（スマホでは非表示または短縮） -->
+      <a href="#cover" class="hidden sm:flex items-center gap-1.5 text-okinawa-dark font-bold text-sm shrink-0">
+        <svg class="w-5 h-5 text-okinawa-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+        </svg>
+        <span>沖縄のしおり</span>
+      </a>
+
+      <!-- セクションジャンプ用ナビリンク -->
+      <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-1 flex-1 sm:flex-initial justify-start sm:justify-center" aria-label="ページナビゲーション">
+        <a href="#cover" data-target="cover" class="nav-link px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 text-white bg-okinawa-primary shadow-sm">
+          表紙
+        </a>
+        <a href="#day1" data-target="day1" class="nav-link px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 text-slate-600 hover:bg-sky-50 hover:text-okinawa-primary">
+          1日目
+        </a>
+        <a href="#day2" data-target="day2" class="nav-link px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 text-slate-600 hover:bg-sky-50 hover:text-okinawa-primary">
+          2日目
+        </a>
+        <a href="#day3" data-target="day3" class="nav-link px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 text-slate-600 hover:bg-sky-50 hover:text-okinawa-primary">
+          3日目
+        </a>
+        <a href="#day4" data-target="day4" class="nav-link px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 text-slate-600 hover:bg-sky-50 hover:text-okinawa-primary">
+          4日目
+        </a>
+      </nav>
+
+      <!-- ローカル画像プレビュー用ボタン -->
+      <div class="shrink-0">
+        <label for="imageLoader" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 text-okinawa-primary border border-sky-200 text-xs font-medium transition-colors" title="パソコンやスマホから画像を選択してプレビュー">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span class="hidden md:inline">画像を選択</span>
+        </label>
+        <input type="file" id="imageLoader" accept="image/*" multiple class="hidden">
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ（最大幅800pxで中央寄せ、スマホでは画面幅いっぱい） -->
+  <main class="flex-1 w-full max-w-[800px] mx-auto pt-16 pb-12 px-0 sm:px-4 space-y-6 sm:space-y-8">
+
+    <!-- ステータス通知バナー（画像読み込み時などに表示） -->
+    <div id="statusToast" class="hidden mx-3 sm:mx-0 px-4 py-2.5 rounded-xl bg-okinawa-dark text-white text-xs sm:text-sm text-center shadow-md transition-opacity duration-300"></div>
+
+    <!-- ページ0: 表紙 (1.jpg) -->
+    <section id="cover" class="shiori-section bg-white sm:rounded-2xl shadow-md overflow-hidden border-y sm:border border-sky-100">
+      <div class="px-4 py-2 bg-sky-50/80 border-b border-sky-100 flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-okinawa-dark tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-okinawa-primary"></span>
+          表紙
+        </span>
+        <span class="text-[11px] text-slate-500">1.jpg</span>
+      </div>
+      <div class="relative w-full bg-slate-50">
+        <img src="1.jpg" alt="表紙：Okinawa New Year Trip 2026.12.31-2027.1.3" data-filename="1.jpg" class="shiori-img w-full h-auto block" loading="eager">
+        <!-- 読み込み失敗時のフォールバック表示 -->
+        <div class="fallback-box hidden flex-col items-center justify-center py-16 px-6 text-center bg-sky-50/40">
+          <svg class="w-12 h-12 text-sky-300 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+          </svg>
+          <p class="text-sm font-bold text-slate-700 mb-1">画像が見つかりません：<code class="px-1.5 py-0.5 bg-white rounded border border-sky-200 text-okinawa-primary">1.jpg</code></p>
+          <p class="text-xs text-slate-500">HTMLと同じフォルダに配置してください。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ページ1: 1日目 (2.jpg) -->
+    <section id="day1" class="shiori-section bg-white sm:rounded-2xl shadow-md overflow-hidden border-y sm:border border-sky-100">
+      <div class="px-4 py-2 bg-sky-50/80 border-b border-sky-100 flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-okinawa-dark tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-okinawa-primary"></span>
+          1日目（12/31）
+        </span>
+        <span class="text-[11px] text-slate-500">2.jpg</span>
+      </div>
+      <div class="relative w-full bg-slate-50">
+        <img src="2.jpg" alt="1日目のしおり" data-filename="2.jpg" class="shiori-img w-full h-auto block" loading="lazy">
+        <div class="fallback-box hidden flex-col items-center justify-center py-16 px-6 text-center bg-sky-50/40">
+          <svg class="w-12 h-12 text-sky-300 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+          </svg>
+          <p class="text-sm font-bold text-slate-700 mb-1">画像が見つかりません：<code class="px-1.5 py-0.5 bg-white rounded border border-sky-200 text-okinawa-primary">2.jpg</code></p>
+          <p class="text-xs text-slate-500">HTMLと同じフォルダに配置してください。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ページ2: 2日目 (3.jpg) -->
+    <section id="day2" class="shiori-section bg-white sm:rounded-2xl shadow-md overflow-hidden border-y sm:border border-sky-100">
+      <div class="px-4 py-2 bg-sky-50/80 border-b border-sky-100 flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-okinawa-dark tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-okinawa-primary"></span>
+          2日目（1/1）
+        </span>
+        <span class="text-[11px] text-slate-500">3.jpg</span>
+      </div>
+      <div class="relative w-full bg-slate-50">
+        <img src="3.jpg" alt="2日目のしおり" data-filename="3.jpg" class="shiori-img w-full h-auto block" loading="lazy">
+        <div class="fallback-box hidden flex-col items-center justify-center py-16 px-6 text-center bg-sky-50/40">
+          <svg class="w-12 h-12 text-sky-300 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+          </svg>
+          <p class="text-sm font-bold text-slate-700 mb-1">画像が見つかりません：<code class="px-1.5 py-0.5 bg-white rounded border border-sky-200 text-okinawa-primary">3.jpg</code></p>
+          <p class="text-xs text-slate-500">HTMLと同じフォルダに配置してください。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ページ3: 3日目 (4.png) -->
+    <section id="day3" class="shiori-section bg-white sm:rounded-2xl shadow-md overflow-hidden border-y sm:border border-sky-100">
+      <div class="px-4 py-2 bg-sky-50/80 border-b border-sky-100 flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-okinawa-dark tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-okinawa-primary"></span>
+          3日目（1/2）
+        </span>
+        <span class="text-[11px] text-slate-500">4.png</span>
+      </div>
+      <div class="relative w-full bg-slate-50">
+        <img src="4.png" alt="3日目のしおり" data-filename="4.png" class="shiori-img w-full h-auto block" loading="lazy">
+        <div class="fallback-box hidden flex-col items-center justify-center py-16 px-6 text-center bg-sky-50/40">
+          <svg class="w-12 h-12 text-sky-300 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+          </svg>
+          <p class="text-sm font-bold text-slate-700 mb-1">画像が見つかりません：<code class="px-1.5 py-0.5 bg-white rounded border border-sky-200 text-okinawa-primary">4.png</code></p>
+          <p class="text-xs text-slate-500">HTMLと同じフォルダに配置してください。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ページ4: 4日目 (5.jpg) -->
+    <section id="day4" class="shiori-section bg-white sm:rounded-2xl shadow-md overflow-hidden border-y sm:border border-sky-100">
+      <div class="px-4 py-2 bg-sky-50/80 border-b border-sky-100 flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-okinawa-dark tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-okinawa-primary"></span>
+          4日目（1/3）
+        </span>
+        <span class="text-[11px] text-slate-500">5.jpg</span>
+      </div>
+      <div class="relative w-full bg-slate-50">
+        <img src="5.jpg" alt="4日目のしおり" data-filename="5.jpg" class="shiori-img w-full h-auto block" loading="lazy">
+        <div class="fallback-box hidden flex-col items-center justify-center py-16 px-6 text-center bg-sky-50/40">
+          <svg class="w-12 h-12 text-sky-300 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+          </svg>
+          <p class="text-sm font-bold text-slate-700 mb-1">画像が見つかりません：<code class="px-1.5 py-0.5 bg-white rounded border border-sky-200 text-okinawa-primary">5.jpg</code></p>
+          <p class="text-xs text-slate-500">HTMLと同じフォルダに配置してください。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- フッターのプレビュー操作エリア -->
+    <footer class="px-4 pt-2 pb-6 text-center space-y-3">
+      <p class="text-xs text-slate-500">
+        画像が同じフォルダにない場合は、下のボタンから5枚の画像をまとめて選択してプレビューできます。
+      </p>
+      <label for="imageLoader" class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-sky-50 text-okinawa-primary border border-sky-200 shadow-sm text-sm font-medium transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+        </svg>
+        画像を選択してプレビュー（複数選択可）
+      </label>
+      <p class="text-[11px] text-slate-400 pt-2">
+        Okinawa New Year Trip 2026.12.31 - 2027.1.3
+      </p>
+    </footer>
+  </main>
+
+  <!-- トップへ戻るボタン -->
+  <button id="backToTopBtn" type="button" aria-label="トップへ戻る" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-okinawa-primary hover:bg-sky-700 text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const images = document.querySelectorAll('.shiori-img');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('.shiori-section');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const imageLoader = document.getElementById('imageLoader');
+      const statusToast = document.getElementById('statusToast');
+
+      /**
+       * トーストメッセージを一時的に表示する関数
+       */
+      function showToast(message) {
+        statusToast.textContent = message;
+        statusToast.classList.remove('hidden');
+        setTimeout(() => {
+          statusToast.classList.add('hidden');
+        }, 4000);
+      }
+
+      /**
+       * 画像の読み込み成否に応じたフォールバック表示の制御
+       */
+      images.forEach(img => {
+        const fallback = img.nextElementSibling;
+
+        const handleError = () => {
+          img.classList.add('hidden');
+          if (fallback) {
+            fallback.classList.remove('hidden');
+            fallback.classList.add('flex');
+          }
+        };
+
+        const handleLoad = () => {
+          img.classList.remove('hidden');
+          if (fallback) {
+            fallback.classList.add('hidden');
+            fallback.classList.remove('flex');
+          }
+        };
+
+        img.addEventListener('error', handleError);
+        img.addEventListener('load', handleLoad);
+
+        // すでに読み込みが完了して失敗している場合のチェック
+        if (img.complete && img.naturalWidth === 0) {
+          handleError();
+        }
+      });
+
+      /**
+       * ローカル画像ファイルを選択してプレビュー表示する処理
+       */
+      imageLoader.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (files.length === 0) return;
+
+        // ファイル名でマッピングできるものは該当箇所へ、それ以外は名前順に割り当て
+        const expectedNames = ['1.jpg', '2.jpg', '3.jpg', '4.png', '5.jpg'];
+        const fileMap = new Map();
+        files.forEach(f => fileMap.set(f.name.toLowerCase(), f));
+
+        let matchedCount = 0;
+
+        images.forEach((img, index) => {
+          const targetName = img.getAttribute('data-filename').toLowerCase();
+          if (fileMap.has(targetName)) {
+            const url = URL.createObjectURL(fileMap.get(targetName));
+            img.src = url;
+            matchedCount++;
+          }
+        });
+
+        // ファイル名が一致しない場合は、選択されたファイルを順番に割り当てる
+        if (matchedCount === 0) {
+          const sortedFiles = files.sort((a, b) => a.name.localeCompare(b.name, 'ja', { numeric: true }));
+          sortedFiles.forEach((file, idx) => {
+            if (images[idx]) {
+              images[idx].src = URL.createObjectURL(file);
+              matchedCount++;
+            }
+          });
+        }
+
+        if (matchedCount > 0) {
+          showToast(`${matchedCount} 枚の画像を読み込みました。`);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 同じファイルを再選択できるようにリセット
+        imageLoader.value = '';
+      });
+
+      /**
+       * スクロール連動でナビゲーションのハイライトを更新する処理 (IntersectionObserver)
+       */
+      const observerOptions = {
+        root: null,
+        rootMargin: '-25% 0px -60% 0px',
+        threshold: 0
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+              const isActive = link.getAttribute('data-target') === id;
+              if (isActive) {
+                link.classList.add('text-white', 'bg-okinawa-primary', 'shadow-sm');
+                link.classList.remove('text-slate-600', 'hover:bg-sky-50', 'hover:text-okinawa-primary');
+                // スマホで横スクロールナビが切れないように中央へ
+                link.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+              } else {
+                link.classList.remove('text-white', 'bg-okinawa-primary', 'shadow-sm');
+                link.classList.add('text-slate-600', 'hover:bg-sky-50', 'hover:text-okinawa-primary');
+              }
+            });
+          }
+        });
+      }, observerOptions);
+
+      sections.forEach(section => observer.observe(section));
+
+      /**
+       * トップへ戻るボタンの表示制御とクリックイベント
+       */
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+          backToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+        } else {
+          backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+          backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+        }
+      }, { passive: true });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
